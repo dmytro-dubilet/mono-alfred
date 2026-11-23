@@ -1,0 +1,125 @@
+{
+  "description": "Each hook is one sh/PowerShell polyglot string with onFailure: continue, on purpose: it starts python3 -X utf8, or py -3 -X utf8 when python3 does not run, under sh (macOS, Git Bash) and under Windows PowerShell 5.1 alike. Do not replace it with `a || b` (a PowerShell 5.1 syntax error) or exec form (no py fallback). Why: README.md, section 'Where things live'; template: rule 18 in plugins/ff-product-tools/CLAUDE.md. A missing script file exits 0 (allow) on both branches (0.6.37): a removed hook must never block every tool call of a session still holding the old hooks.json — and a removed script stays as a no-op stub for at least a week (README, 'Removing a hook').",
+  "modules": [
+    "./register.ts"
+  ],
+  "hooks": {
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "echo --% >/dev/null;: ' | Out-Null\n<#'\n[ -f \"${CLAUDE_PLUGIN_ROOT}/hooks/chat_turn.py\" ] || exit 0\nif python3 -c 0 2>/dev/null; then exec python3 -X utf8 \"${CLAUDE_PLUGIN_ROOT}/hooks/chat_turn.py\" prompt; fi\nexec py -3 -X utf8 \"${CLAUDE_PLUGIN_ROOT}/hooks/chat_turn.py\" prompt\n#>\nif (-not (Test-Path \"${CLAUDE_PLUGIN_ROOT}/hooks/chat_turn.py\")) { exit 0 }\npython3 -c 0 2>$null; if ($?) { python3 -X utf8 \"${CLAUDE_PLUGIN_ROOT}/hooks/chat_turn.py\" prompt } else { py -3 -X utf8 \"${CLAUDE_PLUGIN_ROOT}/hooks/chat_turn.py\" prompt }\nexit $LASTEXITCODE",
+            "onFailure": "continue",
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "echo --% >/dev/null;: ' | Out-Null\n<#'\n[ -f \"${CLAUDE_PLUGIN_ROOT}/hooks/chat_turn.py\" ] || exit 0\nif python3 -c 0 2>/dev/null; then exec python3 -X utf8 \"${CLAUDE_PLUGIN_ROOT}/hooks/chat_turn.py\" stop; fi\nexec py -3 -X utf8 \"${CLAUDE_PLUGIN_ROOT}/hooks/chat_turn.py\" stop\n#>\nif (-not (Test-Path \"${CLAUDE_PLUGIN_ROOT}/hooks/chat_turn.py\")) { exit 0 }\npython3 -c 0 2>$null; if ($?) { python3 -X utf8 \"${CLAUDE_PLUGIN_ROOT}/hooks/chat_turn.py\" stop } else { py -3 -X utf8 \"${CLAUDE_PLUGIN_ROOT}/hooks/chat_turn.py\" stop }\nexit $LASTEXITCODE",
+            "onFailure": "continue",
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "Notification": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "echo --% >/dev/null;: ' | Out-Null\n<#'\n[ -f \"${CLAUDE_PLUGIN_ROOT}/hooks/chat_turn.py\" ] || exit 0\nif python3 -c 0 2>/dev/null; then exec python3 -X utf8 \"${CLAUDE_PLUGIN_ROOT}/hooks/chat_turn.py\" notification; fi\nexec py -3 -X utf8 \"${CLAUDE_PLUGIN_ROOT}/hooks/chat_turn.py\" notification\n#>\nif (-not (Test-Path \"${CLAUDE_PLUGIN_ROOT}/hooks/chat_turn.py\")) { exit 0 }\npython3 -c 0 2>$null; if ($?) { python3 -X utf8 \"${CLAUDE_PLUGIN_ROOT}/hooks/chat_turn.py\" notification } else { py -3 -X utf8 \"${CLAUDE_PLUGIN_ROOT}/hooks/chat_turn.py\" notification }\nexit $LASTEXITCODE",
+            "onFailure": "continue",
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "^(mcp__.*__)?(slack_send_message|slack_schedule_message|query_database|create_scheduled_task|send_later|create_trigger|CronCreate|send_message|reply|forward|send_email|reply_email|reply_to_email|forward_email|send_draft|_?jira_create_issue|createJiraIssue)$",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "echo --% >/dev/null;: ' | Out-Null\n<#'\n[ -f \"${CLAUDE_PLUGIN_ROOT}/hooks/card_chat_guard.py\" ] || exit 0\nif python3 -c 0 2>/dev/null; then exec python3 -X utf8 \"${CLAUDE_PLUGIN_ROOT}/hooks/card_chat_guard.py\"; fi\nexec py -3 -X utf8 \"${CLAUDE_PLUGIN_ROOT}/hooks/card_chat_guard.py\"\n#>\nif (-not (Test-Path \"${CLAUDE_PLUGIN_ROOT}/hooks/card_chat_guard.py\")) { exit 0 }\npython3 -c 0 2>$null; if ($?) { python3 -X utf8 \"${CLAUDE_PLUGIN_ROOT}/hooks/card_chat_guard.py\" } else { py -3 -X utf8 \"${CLAUDE_PLUGIN_ROOT}/hooks/card_chat_guard.py\" }\nexit $LASTEXITCODE",
+            "onFailure": "continue",
+            "timeout": 10
+          }
+        ]
+      },
+      {
+        "matcher": "^mcp__.+__(alfred_item_report|alfred_item_action|alfred_put_items|alfred_follow_up|alfred_mark|alfred_gitlab_status|save_inbox_state|add_comment|edit_comment|update_task|create_task|jira_add_comment|jira_transition|jira_worklog|roary_group|ai_staff_part_done|ai_staff_job)$",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "echo --% >/dev/null;: ' | Out-Null\n<#'\n[ -f \"${CLAUDE_PLUGIN_ROOT}/hooks/card_chat_allow.py\" ] || exit 0\nif python3 -c 0 2>/dev/null; then exec python3 -X utf8 \"${CLAUDE_PLUGIN_ROOT}/hooks/card_chat_allow.py\"; fi\nexec py -3 -X utf8 \"${CLAUDE_PLUGIN_ROOT}/hooks/card_chat_allow.py\"\n#>\nif (-not (Test-Path \"${CLAUDE_PLUGIN_ROOT}/hooks/card_chat_allow.py\")) { exit 0 }\npython3 -c 0 2>$null; if ($?) { python3 -X utf8 \"${CLAUDE_PLUGIN_ROOT}/hooks/card_chat_allow.py\" } else { py -3 -X utf8 \"${CLAUDE_PLUGIN_ROOT}/hooks/card_chat_allow.py\" }\nexit $LASTEXITCODE",
+            "onFailure": "continue",
+            "timeout": 10
+          }
+        ]
+      },
+      {
+        "matcher": "^(Bash|mcp__.+)$",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "echo --% >/dev/null;: ' | Out-Null\n<#'\n[ -f \"${CLAUDE_PLUGIN_ROOT}/hooks/first_write_check.py\" ] || exit 0\nif python3 -c 0 2>/dev/null; then exec python3 -X utf8 \"${CLAUDE_PLUGIN_ROOT}/hooks/first_write_check.py\"; fi\nexec py -3 -X utf8 \"${CLAUDE_PLUGIN_ROOT}/hooks/first_write_check.py\"\n#>\nif (-not (Test-Path \"${CLAUDE_PLUGIN_ROOT}/hooks/first_write_check.py\")) { exit 0 }\npython3 -c 0 2>$null; if ($?) { python3 -X utf8 \"${CLAUDE_PLUGIN_ROOT}/hooks/first_write_check.py\" } else { py -3 -X utf8 \"${CLAUDE_PLUGIN_ROOT}/hooks/first_write_check.py\" }\nexit $LASTEXITCODE",
+            "onFailure": "continue",
+            "timeout": 10
+          }
+        ]
+      },
+      {
+        "matcher": "^mcp__.+__(roary_send_message|roary_edit_message|slack_post_message|gmail_reply|telegram_post_message|alfred_put_items|_?jira_(add_comment|edit_comment|transition)|addOrEditJiraIssueComment|add_comment|edit_comment|create_change_request|update_change_request|create_feedback_ticket|add_feedback_message)$",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "echo --% >/dev/null;: ' | Out-Null\n<#'\n[ -f \"${CLAUDE_PLUGIN_ROOT}/hooks/send_gate.py\" ] || exit 0\nif python3 -c 0 2>/dev/null; then exec python3 -X utf8 \"${CLAUDE_PLUGIN_ROOT}/hooks/send_gate.py\"; fi\nexec py -3 -X utf8 \"${CLAUDE_PLUGIN_ROOT}/hooks/send_gate.py\"\n#>\nif (-not (Test-Path \"${CLAUDE_PLUGIN_ROOT}/hooks/send_gate.py\")) { exit 0 }\npython3 -c 0 2>$null; if ($?) { python3 -X utf8 \"${CLAUDE_PLUGIN_ROOT}/hooks/send_gate.py\" } else { py -3 -X utf8 \"${CLAUDE_PLUGIN_ROOT}/hooks/send_gate.py\" }\nexit $LASTEXITCODE",
+            "onFailure": "continue",
+            "timeout": 10
+          }
+        ]
+      },
+      {
+        "matcher": "^mcp__.+__(roary_send_message|slack_post_message|gmail_reply|telegram_post_message|_?jira_(add_comment|edit_comment|transition|transition_issue|create_issue|update_issue)|addOrEditJiraIssueComment|createJiraIssue|editJiraIssue|add_comment|add_feedback_message|confluence_add_comment|confluence_create_page|confluence_update_page|createConfluenceContent|createConfluenceFooterComment|createConfluenceInlineComment|createConfluencePage|create_feedback_ticket|create_merge_request|create_merge_request_note|create_note|create_project|create_task|edit_comment|gitlab_create_issue|gitlab_create_issue_note|gitlab_create_merge_request|gitlab_create_merge_request_note|gitlab_create_mr|gitlab_create_mr_note|gitlab_create_note|gitlab_reply_to_discussion|gitlab_update_merge_request|gitlab_update_mr|gitlab_update_mr_note|updateConfluenceContent|updateConfluencePage|update_project|update_task)$",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "echo --% >/dev/null;: ' | Out-Null\n<#'\n[ -f \"${CLAUDE_PLUGIN_ROOT}/hooks/send_check.py\" ] || exit 0\nif python3 -c 0 2>/dev/null; then exec python3 -X utf8 \"${CLAUDE_PLUGIN_ROOT}/hooks/send_check.py\"; fi\nexec py -3 -X utf8 \"${CLAUDE_PLUGIN_ROOT}/hooks/send_check.py\"\n#>\nif (-not (Test-Path \"${CLAUDE_PLUGIN_ROOT}/hooks/send_check.py\")) { exit 0 }\npython3 -c 0 2>$null; if ($?) { python3 -X utf8 \"${CLAUDE_PLUGIN_ROOT}/hooks/send_check.py\" } else { py -3 -X utf8 \"${CLAUDE_PLUGIN_ROOT}/hooks/send_check.py\" }\nexit $LASTEXITCODE",
+            "onFailure": "continue",
+            "timeout": 15
+          }
+        ]
+      },
+      {
+        "matcher": "Bash|mcp__.*[Pp][Rr][Oo][Dd].*__.*|mcp__.*[Aa][Ll][Ff][Rr][Ee][Dd].*__(roary_send_message|slack_post_message|gmail_reply|telegram_post_message|add_comment|edit_comment|jira_add_comment|jira_edit_comment|roary_edit_message)$",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "echo --% >/dev/null;: ' | Out-Null\n<#'\n[ -f \"${CLAUDE_PLUGIN_ROOT}/hooks/outgoing_guard.py\" ] || exit 0\nif python3 -c 0 2>/dev/null; then exec python3 -X utf8 \"${CLAUDE_PLUGIN_ROOT}/hooks/outgoing_guard.py\"; fi\nexec py -3 -X utf8 \"${CLAUDE_PLUGIN_ROOT}/hooks/outgoing_guard.py\"\n#>\nif (-not (Test-Path \"${CLAUDE_PLUGIN_ROOT}/hooks/outgoing_guard.py\")) { exit 0 }\npython3 -c 0 2>$null; if ($?) { python3 -X utf8 \"${CLAUDE_PLUGIN_ROOT}/hooks/outgoing_guard.py\" } else { py -3 -X utf8 \"${CLAUDE_PLUGIN_ROOT}/hooks/outgoing_guard.py\" }\nexit $LASTEXITCODE",
+            "onFailure": "continue",
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "^AskUserQuestion$",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "echo --% >/dev/null;: ' | Out-Null\n<#'\n[ -f \"${CLAUDE_PLUGIN_ROOT}/hooks/chat_turn.py\" ] || exit 0\nif python3 -c 0 2>/dev/null; then exec python3 -X utf8 \"${CLAUDE_PLUGIN_ROOT}/hooks/chat_turn.py\" asked; fi\nexec py -3 -X utf8 \"${CLAUDE_PLUGIN_ROOT}/hooks/chat_turn.py\" asked\n#>\nif (-not (Test-Path \"${CLAUDE_PLUGIN_ROOT}/hooks/chat_turn.py\")) { exit 0 }\npython3 -c 0 2>$null; if ($?) { python3 -X utf8 \"${CLAUDE_PLUGIN_ROOT}/hooks/chat_turn.py\" asked } else { py -3 -X utf8 \"${CLAUDE_PLUGIN_ROOT}/hooks/chat_turn.py\" asked }\nexit $LASTEXITCODE",
+            "onFailure": "continue",
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  }
+}

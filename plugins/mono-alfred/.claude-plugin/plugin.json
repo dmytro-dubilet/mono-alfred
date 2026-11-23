@@ -1,0 +1,15 @@
+{
+  "name": "mono-alfred",
+  "version": "0.6.41",
+  "description": "Alfred (Al) — your personal assistant at monobank: what needs your action in work mail, Slack and Coachella as cards on the Alfred page (https://alfred.fintech-it.group), with a ready plan per card. Press Claude on a card to work it here. Run /alfred-setup once.",
+  "author": {
+    "name": "monobank"
+  },
+  "keywords": [
+    "alfred",
+    "inbox",
+    "gmail",
+    "slack",
+    "coachella"
+  ]
+}

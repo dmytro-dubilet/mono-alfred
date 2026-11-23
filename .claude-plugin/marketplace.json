@@ -1,0 +1,15 @@
+{
+  "name": "mono-alfred",
+  "description": "Alfred for monobank — cards from work mail, Slack and Coachella on the Alfred page.",
+  "owner": {
+    "name": "monobank"
+  },
+  "plugins": [
+    {
+      "name": "mono-alfred",
+      "version": "0.6.41",
+      "source": "./plugins/mono-alfred",
+      "description": "Alfred (Al) — your personal assistant at monobank: what needs your action in work mail, Slack and Coachella as cards on the Alfred page (https://alfred.fintech-it.group), with a ready plan per card. Press Claude on a card to work it here. Run /alfred-setup once."
+    }
+  ]
+}

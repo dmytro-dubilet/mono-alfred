@@ -1,0 +1,15 @@
+{
+  "company": "mono",
+  "product": "Alfred",
+  "open_item_tool": "open_alfred_item",
+  "api_base": "https://alfred-hooks.fintech-it.group/functions/v1/mcp-server",
+  "connector_match": "alfred",
+  "instruction_language": "en",
+  "guards": {
+    "bot_command_words": false,
+    "prod_write_log": false,
+    "lovable_db": false,
+    "ff_jira_skill": false,
+    "messenger": false
+  }
+}
