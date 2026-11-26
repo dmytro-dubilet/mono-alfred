@@ -44,7 +44,11 @@ to the employee:
 Then in ONE message:
 - what is already connected — in one line;
 - what is missing — as a numbered list, each item with where to connect it:
-  - Alfred: Settings → Connectors → Alfred → Connect, sign in with your work email;
+  - Alfred: not in Settings → Connectors at all (a personal Claude subscription has no company connector) →
+    Settings → Connectors → Add custom connector → Name `Alfred`, Remote MCP server URL `https://alfred-hooks.fintech-it.group/functions/v1/mcp-server`,
+    OAuth fields empty → Add; then Alfred → Connect, sign in with your work email → Authorize. Never tell them
+    to look for a ready Alfred in the list: there is none. «Add custom connector» can't be clicked = a team
+    Claude plan — its owner adds the connector with that URL;
   - Atlassian, Figma, Google Drive — marked "optional: then I open links to tickets, mockups and
     documents myself";
 - at the end: "Connect them and write 'done'".
